@@ -68,7 +68,10 @@ object StudentMatcher {
         for (line in lines) {
             // Check ID match
             val idMatch = classStudents.firstOrNull { s ->
-                s.studentId.isNotBlank() && line.contains(s.studentId, ignoreCase = true)
+                s.studentId.isNotBlank() && Regex(
+                    "(?<![\\p{L}\\p{N}])" + Regex.escape(s.studentId.trim()) + "(?![\\p{L}\\p{N}])",
+                    RegexOption.IGNORE_CASE
+                ).containsMatchIn(line)
             }
             if (idMatch != null) {
                 return StudentMatchResult(idMatch, idMatch.fullName, 1.0)
